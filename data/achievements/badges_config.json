@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "totalBadges": 40,
+    "certificationBadges": 10
+  },
+  "badges": [
+    { "id": "FIRST_QUEST",      "name": "First Steps",          "description": "Complete your first quest",               "iconPath": "/badges/first_steps.svg",       "tier": "BRONZE", "xpBonus": 50,  "isCertification": false, "condition": { "type": "questCount", "value": 1 } },
+    { "id": "BUDGET_MASTER",    "name": "Budget Master",         "description": "Complete all Budget Village quests",      "iconPath": "/badges/budget_master.svg",     "tier": "SILVER", "xpBonus": 200, "isCertification": true,  "condition": { "type": "worldComplete", "world": "budget_village" } },
+    { "id": "SAVINGS_SAGE",     "name": "Savings Sage",          "description": "Complete all Savings Forest quests",      "iconPath": "/badges/savings_sage.svg",      "tier": "SILVER", "xpBonus": 250, "isCertification": true,  "condition": { "type": "worldComplete", "world": "savings_forest" } },
+    { "id": "INVEST_WIZARD",    "name": "Investment Wizard",     "description": "Complete all Investment City quests",     "iconPath": "/badges/invest_wizard.svg",     "tier": "GOLD",   "xpBonus": 400, "isCertification": true,  "condition": { "type": "worldComplete", "world": "investment_city" } },
+    { "id": "CREDIT_KNIGHT",    "name": "Credit Knight",         "description": "Complete all Credit Castle quests",      "iconPath": "/badges/credit_knight.svg",     "tier": "GOLD",   "xpBonus": 350, "isCertification": true,  "condition": { "type": "worldComplete", "world": "credit_castle" } },
+    { "id": "TAX_RANGER",       "name": "Tax Ranger",            "description": "Complete all Tax Tower quests",          "iconPath": "/badges/tax_ranger.svg",        "tier": "GOLD",   "xpBonus": 500, "isCertification": true,  "condition": { "type": "worldComplete", "world": "tax_tower" } },
+    { "id": "STREAK_3",         "name": "On a Roll",             "description": "3 quests in a row without a wrong answer","iconPath": "/badges/streak_3.svg",         "tier": "BRONZE", "xpBonus": 75,  "isCertification": false, "condition": { "type": "correctStreak", "value": 3 } },
+    { "id": "STREAK_10",        "name": "Unstoppable",           "description": "10 quests in a row without a wrong answer","iconPath": "/badges/streak_10.svg",       "tier": "SILVER", "xpBonus": 300, "isCertification": false, "condition": { "type": "correctStreak", "value": 10 } },
+    { "id": "SPEED_DEMON",      "name": "Speed Demon",           "description": "Complete a quest using <30% of time limit","iconPath": "/badges/speed_demon.svg",     "tier": "BRONZE", "xpBonus": 100, "isCertification": false, "condition": { "type": "speedRun", "timeRatio": 0.3 } },
+    { "id": "BUDGET_PERFECT",   "name": "Penny Perfect",         "description": "Score 100% on the budgeting mini-game", "iconPath": "/badges/penny_perfect.svg",     "tier": "SILVER", "xpBonus": 150, "isCertification": false, "condition": { "type": "miniGamePerfect", "gameType": "BUDGETING" } },
+    { "id": "INVEST_PROFIT",    "name": "Market Guru",           "description": "Achieve 15%+ return in investing game",  "iconPath": "/badges/market_guru.svg",       "tier": "SILVER", "xpBonus": 200, "isCertification": false, "condition": { "type": "miniGameScore", "gameType": "INVESTING", "minReturn": 0.15 } },
+    { "id": "LEVEL_10",         "name": "Rising Adventurer",     "description": "Reach level 10",                         "iconPath": "/badges/level_10.svg",          "tier": "BRONZE", "xpBonus": 100, "isCertification": false, "condition": { "type": "level", "value": 10 } },
+    { "id": "LEVEL_25",         "name": "Seasoned Financier",    "description": "Reach level 25",                         "iconPath": "/badges/level_25.svg",          "tier": "SILVER", "xpBonus": 300, "isCertification": false, "condition": { "type": "level", "value": 25 } },
+    { "id": "LEVEL_50",         "name": "Financial Legend",      "description": "Reach level 50",                         "iconPath": "/badges/level_50.svg",          "tier": "GOLD",   "xpBonus": 1000,"isCertification": false, "condition": { "type": "level", "value": 50 } },
+    { "id": "ALL_WORLDS",       "name": "World Champion",        "description": "Complete all 5 worlds",                  "iconPath": "/badges/world_champion.svg",    "tier": "GOLD",   "xpBonus": 2000,"isCertification": true,  "condition": { "type": "allWorldsComplete" } },
+    { "id": "MASTER_CERT",      "name": "Certified Finance Pro", "description": "Score 90%+ on all certification quests", "iconPath": "/badges/master_cert.svg",       "tier": "GOLD",   "xpBonus": 5000,"isCertification": true,  "condition": { "type": "allCertifications", "minScore": 0.90 } }
+  ]
+}

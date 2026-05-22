@@ -1,0 +1,226 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "totalQuests": 14,
+    "datasetLinks": [
+      "https://www.kaggle.com/datasets/bukolafatunde/personal-finance",
+      "https://www.consumerfinance.gov/data-research/",
+      "https://www.nefe.org/research/"
+    ]
+  },
+  "quests": [
+    {
+      "id": "Q_BV_001",
+      "title": "The First Paycheck",
+      "world": "budget_village",
+      "conceptId": "BUDGET_001",
+      "difficulty": 1,
+      "minLevel": 1,
+      "xpReward": 120,
+      "goldReward": 50,
+      "estimatedMins": 8,
+      "npcName": "Mayor Moneywort",
+      "npcAvatar": "mayor.svg",
+      "intro": "Welcome to Budget Village, young adventurer! I, Mayor Moneywort, shall guide you through your first financial challenge. You've just received your first paycheck—$3,200 gross salary. Let's make sure every gold coin finds the right home.",
+      "nodes": [
+        {
+          "id": "N001",
+          "type": "dialogue",
+          "text": "Your paycheck shows: Gross: $3,200 | Federal Tax: $384 | State Tax: $96 | Social Security: $198 | Medicare: $46. What is your NET take-home pay?",
+          "hint": "Net pay = Gross pay minus all deductions",
+          "choices": [
+            { "id": "C001A", "text": "$2,476", "isCorrect": true,  "xpBonus": 20, "feedback": "Correct! $3,200 - $384 - $96 - $198 - $46 = $2,476 net pay." },
+            { "id": "C001B", "text": "$2,816", "isCorrect": false, "xpBonus": 0,  "feedback": "That's only subtracting some taxes. Remember to include Social Security and Medicare." },
+            { "id": "C001C", "text": "$3,200", "isCorrect": false, "xpBonus": 0,  "feedback": "That's gross pay. Net pay is what you actually take home after deductions." },
+            { "id": "C001D", "text": "$2,600", "isCorrect": false, "xpBonus": 0,  "feedback": "Close, but the arithmetic is slightly off. Check your subtraction of all four deductions." }
+          ],
+          "nextNodeId": "N002"
+        },
+        {
+          "id": "N002",
+          "type": "dialogue",
+          "text": "Great work! Now, using the 50/30/20 rule on your $2,476 net income, how much should go to NEEDS (housing, food, utilities)?",
+          "hint": "50% of $2,476",
+          "choices": [
+            { "id": "C002A", "text": "$743 (30%)",  "isCorrect": false, "xpBonus": 0, "feedback": "30% is for wants. Needs get 50%." },
+            { "id": "C002B", "text": "$1,238 (50%)", "isCorrect": true,  "xpBonus": 25, "feedback": "Perfect! Half of net income goes to essential needs." },
+            { "id": "C002C", "text": "$495 (20%)",  "isCorrect": false, "xpBonus": 0, "feedback": "20% is the savings/debt bucket. Needs get the largest share—50%." },
+            { "id": "C002D", "text": "$1,600 (65%)", "isCorrect": false, "xpBonus": 0, "feedback": "That's over budget! The 50/30/20 rule caps needs at 50%." }
+          ],
+          "nextNodeId": "N003"
+        },
+        {
+          "id": "N003",
+          "type": "scenario",
+          "text": "Your rent is $900/mo, groceries $250/mo, utilities $88/mo. Are you within your needs budget of $1,238?",
+          "choices": [
+            { "id": "C003A", "text": "Yes – total needs = $1,238 exactly", "isCorrect": false, "xpBonus": 0, "feedback": "$900 + $250 + $88 = $1,238. Actually, yes! Good catch—you're exactly at the limit." },
+            { "id": "C003B", "text": "Yes – total needs = $1,238, at the limit", "isCorrect": true, "xpBonus": 30, "feedback": "Correct! You're exactly at the 50% threshold. Any unexpected need would push you over—an emergency fund is critical." },
+            { "id": "C003C", "text": "No – total needs = $1,350, over budget",  "isCorrect": false, "xpBonus": 5, "feedback": "$900 + $250 + $88 = $1,238, not $1,350. You're at the limit, but not over." }
+          ],
+          "nextNodeId": "N004"
+        },
+        {
+          "id": "N004",
+          "type": "outcome",
+          "text": "Outstanding budgeting! You've mastered the 50/30/20 allocation for your first paycheck. Mayor Moneywort stamps your Budget License!",
+          "xpAwarded": 120,
+          "goldAwarded": 50,
+          "statBoosts": { "budgetDiscipline": 5 },
+          "unlocksQuestId": "Q_BV_002"
+        }
+      ]
+    },
+    {
+      "id": "Q_BV_004",
+      "title": "The Broken Boiler Crisis",
+      "world": "budget_village",
+      "conceptId": "BUDGET_003",
+      "difficulty": 2,
+      "minLevel": 3,
+      "xpReward": 180,
+      "goldReward": 75,
+      "estimatedMins": 10,
+      "npcName": "Elder Savington",
+      "npcAvatar": "elder.svg",
+      "intro": "Adventurer! Your apartment boiler just broke in January—repair bill: $1,800. No emergency fund means you'll need to put this on a 24% APR credit card. Let's learn why an emergency fund matters.",
+      "nodes": [
+        {
+          "id": "N001",
+          "type": "dialogue",
+          "text": "Without an emergency fund, you put $1,800 on a 24% APR credit card making $50/month minimum payments. How many months to pay off?",
+          "hint": "Use the formula: n = -log(1 - r×P/PMT) / log(1+r) where r = 0.24/12",
+          "choices": [
+            { "id": "C001A", "text": "36 months (pays $600 interest)", "isCorrect": false, "xpBonus": 0, "feedback": "Closer, but the math works out to slightly longer and more interest." },
+            { "id": "C001B", "text": "48 months (pays ~$600 interest)", "isCorrect": false, "xpBonus": 0, "feedback": "That's too long. At $50/month minimum on 24% APR, you'd pay more than the loan itself." },
+            { "id": "C001C", "text": "47 months (pays ~$549 interest)", "isCorrect": true, "xpBonus": 40, "feedback": "Correct! A $1,800 repair costs you $549 extra in interest—30% more—with no emergency fund." },
+            { "id": "C001D", "text": "36 months (pays $350 interest)", "isCorrect": false, "xpBonus": 0, "feedback": "24% APR is very high. The interest compounds quickly on minimum payments." }
+          ],
+          "nextNodeId": "N002"
+        },
+        {
+          "id": "N002",
+          "type": "decision",
+          "text": "You now have $500 saved. Your essential monthly expenses are $1,238. What is your 3-month emergency fund target?",
+          "choices": [
+            { "id": "C002A", "text": "$3,714 (3 × $1,238)", "isCorrect": true, "xpBonus": 35, "feedback": "Exactly! 3 months × $1,238 = $3,714. You're 13.5% of the way there." },
+            { "id": "C002B", "text": "$2,476 (just 2 months)", "isCorrect": false, "xpBonus": 5, "feedback": "Financial experts recommend 3–6 months minimum. 2 months is insufficient for serious emergencies." },
+            { "id": "C002C", "text": "$7,428 (6 months needs)",  "isCorrect": false, "xpBonus": 10, "feedback": "6 months is ideal but ambitious for a starter. Begin with 3 months, then grow to 6." }
+          ],
+          "nextNodeId": "N003"
+        },
+        {
+          "id": "N003",
+          "type": "outcome",
+          "text": "You've learned the hard lesson of emergency fund importance. Elder Savington awards you the 'Crisis Prepared' badge!",
+          "xpAwarded": 180,
+          "goldAwarded": 75,
+          "statBoosts": { "savingsRate": 8, "budgetDiscipline": 3 },
+          "unlocksQuestId": "Q_SF_001"
+        }
+      ]
+    },
+    {
+      "id": "Q_SF_001",
+      "title": "The Magic of Compounding",
+      "world": "savings_forest",
+      "conceptId": "SAVE_001",
+      "difficulty": 2,
+      "minLevel": 5,
+      "xpReward": 220,
+      "goldReward": 100,
+      "estimatedMins": 12,
+      "npcName": "Sage Compound",
+      "npcAvatar": "sage.svg",
+      "intro": "Welcome to Savings Forest, where time is your greatest ally! I am Sage Compound—I have watched fortunes grow for centuries, simply by letting interest work. Shall I show you the secret?",
+      "nodes": [
+        {
+          "id": "N001",
+          "type": "dialogue",
+          "text": "You invest $5,000 at 7% APY, compounded annually, for 30 years. What is the final amount? Use A = P(1 + r)^t",
+          "hint": "A = 5000 × (1.07)^30",
+          "choices": [
+            { "id": "C001A", "text": "$38,061", "isCorrect": true, "xpBonus": 50, "feedback": "Correct! $5,000 grows to $38,061—a 661% increase—purely from compound interest over 30 years." },
+            { "id": "C001B", "text": "$15,500", "isCorrect": false, "xpBonus": 0, "feedback": "That's simple interest (5000 × 0.07 × 30 + 5000). Compound interest is exponentially more." },
+            { "id": "C001C", "text": "$24,300", "isCorrect": false, "xpBonus": 0, "feedback": "You may be compounding incorrectly. The formula is 5000 × (1.07)^30, not (1 + 0.07×30)." },
+            { "id": "C001D", "text": "$45,000", "isCorrect": false, "xpBonus": 0, "feedback": "A bit high. Check: 1.07^30 ≈ 7.612, so 5000 × 7.612 ≈ $38,061." }
+          ],
+          "nextNodeId": "N002"
+        },
+        {
+          "id": "N002",
+          "type": "dialogue",
+          "text": "Using the Rule of 72: if you earn 6% APY, approximately how many years to double your money?",
+          "hint": "Rule of 72: years to double ≈ 72 ÷ interest rate",
+          "choices": [
+            { "id": "C002A", "text": "6 years",  "isCorrect": false, "xpBonus": 0,  "feedback": "72 ÷ 6 = 12, not 6." },
+            { "id": "C002B", "text": "12 years", "isCorrect": true,  "xpBonus": 30, "feedback": "Correct! 72 ÷ 6% = 12 years. At 4%, it's 18 years. At 9%, just 8 years." },
+            { "id": "C002C", "text": "18 years", "isCorrect": false, "xpBonus": 0,  "feedback": "18 years would apply to a 4% rate (72÷4=18). For 6%, it's 72÷6=12 years." },
+            { "id": "C002D", "text": "9 years",  "isCorrect": false, "xpBonus": 0,  "feedback": "9 years would apply to an 8% rate. For 6%: 72÷6=12 years." }
+          ],
+          "nextNodeId": "N003"
+        },
+        {
+          "id": "N003",
+          "type": "outcome",
+          "text": "Sage Compound is impressed! You understand the most powerful force in personal finance. You unlock Investment City!",
+          "xpAwarded": 220,
+          "goldAwarded": 100,
+          "statBoosts": { "savingsRate": 10, "investmentIQ": 5 },
+          "unlocksQuestId": "Q_IC_001",
+          "unlocksWorld": "investment_city"
+        }
+      ]
+    },
+    {
+      "id": "Q_IC_001",
+      "title": "The Stock Market Tournament",
+      "world": "investment_city",
+      "conceptId": "INVEST_001",
+      "difficulty": 3,
+      "minLevel": 10,
+      "xpReward": 300,
+      "goldReward": 150,
+      "estimatedMins": 15,
+      "npcName": "Broker Bullsworth",
+      "npcAvatar": "broker.svg",
+      "intro": "Greetings, rising investor! I'm Broker Bullsworth of Investment City. The stock market tournament begins now. Let's see if you understand equity markets before putting your gold on the line.",
+      "nodes": [
+        {
+          "id": "N001",
+          "type": "dialogue",
+          "text": "You buy 10 shares of TechCorp at $150/share. After 1 year the price is $185/share and you receive $2.50/share in dividends. What is your total return?",
+          "hint": "Total return = (Capital gain + Dividends) / Initial investment",
+          "choices": [
+            { "id": "C001A", "text": "23.3%", "isCorrect": false, "xpBonus": 0, "feedback": "That's just the price appreciation. Don't forget to add dividends: ($350 gain + $25 dividends) / $1,500 = 25%." },
+            { "id": "C001B", "text": "25.0%", "isCorrect": true,  "xpBonus": 60, "feedback": "Correct! ($185-$150)×10 + $2.50×10 = $350 + $25 = $375 gain. $375/$1,500 = 25% total return." },
+            { "id": "C001C", "text": "28.5%", "isCorrect": false, "xpBonus": 0, "feedback": "Check your calculation. Initial investment: 10×$150=$1,500. Gain: 10×($35+$2.50)=$375. Return: $375/$1,500=25%." },
+            { "id": "C001D", "text": "21.7%", "isCorrect": false, "xpBonus": 0, "feedback": "Don't forget to include the dividend income in total return calculation." }
+          ],
+          "nextNodeId": "N002"
+        },
+        {
+          "id": "N002",
+          "type": "scenario",
+          "text": "The market drops 30% suddenly. Your portfolio falls from $10,000 to $7,000. What is the CORRECT response for a long-term investor?",
+          "choices": [
+            { "id": "C002A", "text": "Sell everything to stop further losses", "isCorrect": false, "xpBonus": 0, "feedback": "This locks in your losses! Historically, markets recover. Panic selling is the #1 investor mistake." },
+            { "id": "C002B", "text": "Hold and continue regular contributions (dollar-cost average)", "isCorrect": true, "xpBonus": 50, "feedback": "Excellent! Staying invested and buying more at lower prices (DCA) is the evidence-based long-term strategy." },
+            { "id": "C002C", "text": "Take out a loan to buy more aggressively", "isCorrect": false, "xpBonus": 0, "feedback": "Leveraged investing amplifies losses too. Buying more with cash you have is fine, but borrowing to invest is high risk." },
+            { "id": "C002D", "text": "Move everything to bonds until recovery", "isCorrect": false, "xpBonus": 5, "feedback": "This is market timing—you may miss the recovery. Evidence shows staying in stocks outperforms timing the market." }
+          ],
+          "nextNodeId": "N003"
+        },
+        {
+          "id": "N003",
+          "type": "outcome",
+          "text": "Broker Bullsworth shakes your hand. You've demonstrated market wisdom beyond your level!",
+          "xpAwarded": 300,
+          "goldAwarded": 150,
+          "statBoosts": { "investmentIQ": 15 },
+          "unlocksQuestId": "Q_IC_003"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+// prisma/schema.prisma
+// Defines the full data model for Zetheta Financial RPG
+// Run: npx prisma migrate dev --name init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ─────────────────────────────────────────────────────────────────
+
+enum CharacterClass {
+  SAVER       // Focuses on budgeting and savings strategies
+  INVESTOR    // Focuses on markets and portfolio management
+  BUDGETER    // Focuses on expense tracking and 50/30/20 rule
+  ENTREPRENEUR // Focuses on income growth and business finance
+}
+
+enum DifficultyTier {
+  BEGINNER      // Tier 1: concepts only, no penalties
+  INTERMEDIATE  // Tier 2: time pressure, mild penalties
+  ADVANCED      // Tier 3: complex multi-step scenarios
+  EXPERT        // Tier 4: real-world edge cases
+  MASTER        // Tier 5: adaptive stress tests
+}
+
+enum QuestStatus {
+  LOCKED
+  AVAILABLE
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+}
+
+enum CertificationTier {
+  BRONZE  // Completed 5 quests in a world
+  SILVER  // Achieved 80%+ average score
+  GOLD    // Perfect score + speed bonus
+}
+
+enum MiniGameType {
+  BUDGETING   // 50/30/20 allocation game
+  INVESTING   // Portfolio simulator
+  SAVING      // Compound interest simulator
+  CREDIT      // Credit score management
+  TAX         // Tax bracket calculator
+}
+
+// ─── Core Models ────────────────────────────────────────────────────────────
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  name          String
+  passwordHash  String?
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Auth
+  accounts      Account[]
+  sessions      Session[]
+
+  // Game
+  character     Character?
+  analyticsEvents AnalyticsEvent[]
+
+  @@map("users")
+}
+
+model Character {
+  id              String         @id @default(uuid())
+  userId          String         @unique
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Identity
+  name            String
+  class           CharacterClass
+  avatarId        String         @default("hero_default")
+
+  // Progression
+  xp              Int            @default(0)
+  level           Int            @default(1)
+  gold            Int            @default(100)
+  currentWorld    String         @default("budget_village")
+
+  // RPG Stats (1–100 scale, derived from gameplay)
+  savingsRate       Int          @default(10)
+  investmentIQ      Int          @default(10)
+  budgetDiscipline  Int          @default(10)
+  creditScore       Int          @default(600)   // maps to 300–850
+  incomeGrowth      Int          @default(10)
+
+  // Adaptive difficulty
+  currentDifficulty DifficultyTier @default(BEGINNER)
+  successStreak     Int            @default(0)
+  recentSuccessRate Float          @default(0.5)
+
+  // Relations
+  questCompletions  QuestCompletion[]
+  achievements      UserAchievement[]
+  miniGameSessions  MiniGameSession[]
+
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@map("characters")
+}
+
+// ─── Quest System ────────────────────────────────────────────────────────────
+
+model Quest {
+  id              String         @id  // matches quest_scenarios.json questId
+  title           String
+  description     String
+  world           String         // budget_village | savings_forest | investment_city | credit_castle | tax_tower
+  conceptId       String         // references financial_concepts.json
+  difficulty      DifficultyTier
+  minLevel        Int            @default(1)
+  xpReward        Int
+  goldReward      Int
+  estimatedMins   Int            @default(10)
+
+  completions     QuestCompletion[]
+
+  @@map("quests")
+}
+
+model QuestCompletion {
+  id            String      @id @default(uuid())
+  characterId   String
+  character     Character   @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  questId       String
+  quest         Quest       @relation(fields: [questId], references: [id])
+
+  score         Float       // 0.0 – 1.0
+  xpEarned      Int
+  goldEarned    Int
+  timeTakenSecs Int
+  choicesMade   Json        // Array of {nodeId, choiceId, correct, timeSecs}
+  completedAt   DateTime    @default(now())
+
+  @@unique([characterId, questId])   // one completion record per quest (best score)
+  @@map("quest_completions")
+}
+
+// ─── Mini-Games ──────────────────────────────────────────────────────────────
+
+model MiniGameSession {
+  id            String        @id @default(uuid())
+  characterId   String
+  character     Character     @relation(fields: [characterId], references: [id], onDelete: Cascade)
+
+  gameType      MiniGameType
+  scenarioId    String        // references budget_templates.json or market_data scenario
+  difficulty    DifficultyTier
+  score         Float         // 0.0 – 1.0
+  xpEarned      Int
+  payload       Json          // Game-specific result data (allocations, portfolio, etc.)
+  playedAt      DateTime      @default(now())
+
+  @@map("mini_game_sessions")
+}
+
+// ─── Achievements & Certifications ──────────────────────────────────────────
+
+model Achievement {
+  id            String            @id  // matches badges_config.json badgeId
+  name          String
+  description   String
+  iconPath      String
+  tier          CertificationTier
+  xpBonus       Int               @default(0)
+  isCertification Boolean         @default(false)
+
+  userAchievements UserAchievement[]
+
+  @@map("achievements")
+}
+
+model UserAchievement {
+  id            String      @id @default(uuid())
+  characterId   String
+  character     Character   @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  achievementId String
+  achievement   Achievement @relation(fields: [achievementId], references: [id])
+  unlockedAt    DateTime    @default(now())
+
+  @@unique([characterId, achievementId])
+  @@map("user_achievements")
+}
+
+// ─── Analytics ───────────────────────────────────────────────────────────────
+
+model AnalyticsEvent {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  eventType   String   // quest_start | quest_complete | minigame_play | xp_gain | level_up | achievement_unlock
+  entityId    String?  // questId, achievementId, etc.
+  payload     Json?    // Event-specific metadata
+  occurredAt  DateTime @default(now())
+
+  @@index([userId, eventType])
+  @@index([occurredAt])
+  @@map("analytics_events")
+}
+
+// ─── NextAuth Models ─────────────────────────────────────────────────────────
+
+model Account {
+  id                 String  @id @default(uuid())
+  userId             String
+  user               User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String?
+  access_token       String?
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String?
+  session_state      String?
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  sessionToken String   @unique
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expires      DateTime
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}

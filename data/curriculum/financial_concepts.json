@@ -1,0 +1,258 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "source": "CFPB Financial Well-Being Framework + NEFE Standards",
+    "lastUpdated": "2024-01-01",
+    "totalConcepts": 30,
+    "datasetLinks": [
+      "https://www.consumerfinance.gov/data-research/financial-well-being-survey-data/",
+      "https://gflec.org/initiatives/personal-finance-index/",
+      "https://www.nefe.org/research/",
+      "https://www.jumpstart.org/what-we-do/support-financial-education/standards/"
+    ]
+  },
+  "worlds": {
+    "budget_village": { "label": "Budget Village", "minLevel": 1, "color": "#4CAF50" },
+    "savings_forest":  { "label": "Savings Forest",  "minLevel": 5, "color": "#2196F3" },
+    "investment_city": { "label": "Investment City", "minLevel": 10, "color": "#9C27B0" },
+    "credit_castle":   { "label": "Credit Castle",   "minLevel": 15, "color": "#FF9800" },
+    "tax_tower":       { "label": "Tax Tower",        "minLevel": 20, "color": "#F44336" }
+  },
+  "concepts": [
+    {
+      "id": "BUDGET_001",
+      "title": "The 50/30/20 Rule",
+      "world": "budget_village",
+      "description": "Allocate 50% of net income to needs, 30% to wants, and 20% to savings and debt repayment.",
+      "keyTerms": ["net income", "fixed expenses", "discretionary spending", "savings rate"],
+      "xpWeight": 100,
+      "difficulty": 1,
+      "prerequisites": [],
+      "questIds": ["Q_BV_001", "Q_BV_002"],
+      "miniGame": "BUDGETING",
+      "learningObjectives": [
+        "Calculate take-home pay from gross income",
+        "Categorize expenses as needs vs wants",
+        "Set a minimum 20% savings target"
+      ],
+      "realWorldLink": "https://www.consumerfinance.gov/about-us/blog/what-is-the-50-30-20-budget-rule/"
+    },
+    {
+      "id": "BUDGET_002",
+      "title": "Zero-Based Budgeting",
+      "world": "budget_village",
+      "description": "Assign every dollar of income a job so income minus expenses equals zero.",
+      "keyTerms": ["zero-based budget", "budget categories", "cash flow", "envelope method"],
+      "xpWeight": 120,
+      "difficulty": 2,
+      "prerequisites": ["BUDGET_001"],
+      "questIds": ["Q_BV_003"],
+      "miniGame": "BUDGETING",
+      "learningObjectives": [
+        "List all income sources and total them",
+        "Assign every dollar to a category",
+        "Adjust categories until budget = zero"
+      ],
+      "realWorldLink": "https://www.ynab.com/the-four-rules"
+    },
+    {
+      "id": "BUDGET_003",
+      "title": "Emergency Fund",
+      "world": "budget_village",
+      "description": "A dedicated liquid savings account covering 3–6 months of essential expenses for financial emergencies.",
+      "keyTerms": ["liquid savings", "essential expenses", "HYSA", "rainy day fund"],
+      "xpWeight": 150,
+      "difficulty": 2,
+      "prerequisites": ["BUDGET_001"],
+      "questIds": ["Q_BV_004", "Q_BV_005"],
+      "miniGame": "SAVING",
+      "learningObjectives": [
+        "Calculate monthly essential expenses",
+        "Set a 3-month and 6-month emergency fund target",
+        "Choose the right account type (HYSA vs checking)"
+      ],
+      "realWorldLink": "https://www.federalreserve.gov/publications/2023-economic-well-being-of-us-households-in-2022-dealing-with-unexpected-expenses.htm"
+    },
+    {
+      "id": "SAVE_001",
+      "title": "Compound Interest",
+      "world": "savings_forest",
+      "description": "Interest earned on both principal and previously accumulated interest, causing exponential growth over time.",
+      "keyTerms": ["principal", "APY", "compounding frequency", "time value of money", "Rule of 72"],
+      "xpWeight": 200,
+      "difficulty": 2,
+      "prerequisites": ["BUDGET_003"],
+      "questIds": ["Q_SF_001", "Q_SF_002"],
+      "miniGame": "SAVING",
+      "formula": "A = P(1 + r/n)^(nt)",
+      "learningObjectives": [
+        "Apply the compound interest formula",
+        "Compare APY vs APR",
+        "Use the Rule of 72 to estimate doubling time"
+      ],
+      "realWorldLink": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+    },
+    {
+      "id": "SAVE_002",
+      "title": "High-Yield Savings Accounts",
+      "world": "savings_forest",
+      "description": "FDIC-insured savings accounts offering APYs significantly above the national average (4–5% vs 0.5%).",
+      "keyTerms": ["APY", "FDIC insurance", "liquidity", "national savings rate"],
+      "xpWeight": 150,
+      "difficulty": 2,
+      "prerequisites": ["SAVE_001"],
+      "questIds": ["Q_SF_003"],
+      "miniGame": "SAVING",
+      "learningObjectives": [
+        "Compare HYSA APYs across institutions",
+        "Understand FDIC insurance limits ($250k)",
+        "Know withdrawal limitations (Regulation D)"
+      ],
+      "realWorldLink": "https://www.fdic.gov/resources/resolutions/bank-failures/failed-bank-list/"
+    },
+    {
+      "id": "INVEST_001",
+      "title": "Stock Market Basics",
+      "world": "investment_city",
+      "description": "Ownership shares of publicly traded companies. Long-term average S&P 500 return is ~10% annually (~7% inflation-adjusted).",
+      "keyTerms": ["equity", "share", "market cap", "dividend", "P/E ratio", "bull/bear market"],
+      "xpWeight": 250,
+      "difficulty": 3,
+      "prerequisites": ["SAVE_001"],
+      "questIds": ["Q_IC_001", "Q_IC_002"],
+      "miniGame": "INVESTING",
+      "learningObjectives": [
+        "Explain how stock ownership works",
+        "Read a basic stock chart",
+        "Calculate simple return on investment"
+      ],
+      "realWorldLink": "https://fred.stlouisfed.org/series/SP500"
+    },
+    {
+      "id": "INVEST_002",
+      "title": "Index Funds & ETFs",
+      "world": "investment_city",
+      "description": "Diversified funds tracking a market index (e.g., S&P 500). Low expense ratios beat most active fund managers over 10+ years.",
+      "keyTerms": ["expense ratio", "diversification", "passive investing", "benchmark", "Vanguard effect"],
+      "xpWeight": 300,
+      "difficulty": 3,
+      "prerequisites": ["INVEST_001"],
+      "questIds": ["Q_IC_003", "Q_IC_004"],
+      "miniGame": "INVESTING",
+      "learningObjectives": [
+        "Explain why low expense ratios matter",
+        "Compare index fund vs actively managed fund",
+        "Build a simple 3-fund portfolio"
+      ],
+      "realWorldLink": "https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-year-end-2023.pdf"
+    },
+    {
+      "id": "INVEST_003",
+      "title": "Risk & Diversification",
+      "world": "investment_city",
+      "description": "Spreading investments across assets to reduce portfolio volatility. Diversification eliminates unsystematic risk.",
+      "keyTerms": ["systematic risk", "unsystematic risk", "correlation", "asset allocation", "rebalancing"],
+      "xpWeight": 350,
+      "difficulty": 4,
+      "prerequisites": ["INVEST_002"],
+      "questIds": ["Q_IC_005"],
+      "miniGame": "INVESTING",
+      "learningObjectives": [
+        "Define systematic vs unsystematic risk",
+        "Build a diversified portfolio across sectors",
+        "Understand correlation coefficients"
+      ],
+      "realWorldLink": "https://www.kaggle.com/datasets/paultimothymooney/stock-market-data"
+    },
+    {
+      "id": "INVEST_004",
+      "title": "Retirement Accounts (401k / IRA)",
+      "world": "investment_city",
+      "description": "Tax-advantaged accounts for retirement savings. 401k offers employer match; Roth IRA offers tax-free growth.",
+      "keyTerms": ["401k", "IRA", "Roth", "traditional", "employer match", "contribution limit", "RMD"],
+      "xpWeight": 400,
+      "difficulty": 4,
+      "prerequisites": ["INVEST_002"],
+      "questIds": ["Q_IC_006", "Q_IC_007"],
+      "miniGame": "INVESTING",
+      "learningObjectives": [
+        "Distinguish Traditional vs Roth tax treatment",
+        "Calculate employer match benefit",
+        "Know 2024 contribution limits"
+      ],
+      "realWorldLink": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits"
+    },
+    {
+      "id": "CREDIT_001",
+      "title": "How Credit Scores Work",
+      "world": "credit_castle",
+      "description": "FICO score (300–850) calculated from 5 factors: payment history (35%), amounts owed (30%), length of history (15%), credit mix (10%), new credit (10%).",
+      "keyTerms": ["FICO", "credit utilization", "payment history", "hard inquiry", "credit report"],
+      "xpWeight": 300,
+      "difficulty": 3,
+      "prerequisites": ["BUDGET_002"],
+      "questIds": ["Q_CC_001", "Q_CC_002"],
+      "miniGame": "CREDIT",
+      "learningObjectives": [
+        "Name and weight the 5 FICO factors",
+        "Calculate credit utilization ratio",
+        "Identify actions that hurt vs help credit score"
+      ],
+      "realWorldLink": "https://www.myfico.com/credit-education/whats-in-your-credit-score"
+    },
+    {
+      "id": "CREDIT_002",
+      "title": "Good Debt vs Bad Debt",
+      "world": "credit_castle",
+      "description": "Good debt (mortgage, student loans, business) builds net worth or income. Bad debt (high-interest credit cards, payday loans) erodes wealth.",
+      "keyTerms": ["APR", "interest rate", "amortization", "debt-to-income ratio", "net worth"],
+      "xpWeight": 280,
+      "difficulty": 3,
+      "prerequisites": ["CREDIT_001"],
+      "questIds": ["Q_CC_003"],
+      "miniGame": "CREDIT",
+      "learningObjectives": [
+        "Calculate total interest cost of a loan",
+        "Apply debt avalanche vs snowball method",
+        "Compute debt-to-income ratio"
+      ],
+      "realWorldLink": "https://fred.stlouisfed.org/series/CCLACBW027SBOG"
+    },
+    {
+      "id": "TAX_001",
+      "title": "Tax Brackets & Marginal Rate",
+      "world": "tax_tower",
+      "description": "The US uses progressive marginal tax brackets. Only income above each threshold is taxed at that rate—not your entire income.",
+      "keyTerms": ["marginal rate", "effective rate", "taxable income", "deduction", "tax bracket", "W-2"],
+      "xpWeight": 350,
+      "difficulty": 4,
+      "prerequisites": ["BUDGET_001", "INVEST_004"],
+      "questIds": ["Q_TT_001", "Q_TT_002"],
+      "miniGame": "TAX",
+      "learningObjectives": [
+        "Apply 2024 federal tax brackets correctly",
+        "Calculate marginal vs effective tax rate",
+        "Distinguish standard vs itemized deductions"
+      ],
+      "realWorldLink": "https://www.irs.gov/newsroom/irs-provides-tax-inflation-adjustments-for-tax-year-2024"
+    },
+    {
+      "id": "TAX_002",
+      "title": "Tax-Loss Harvesting",
+      "world": "tax_tower",
+      "description": "Selling investments at a loss to offset capital gains, reducing tax liability. Watch the 30-day wash sale rule.",
+      "keyTerms": ["capital gains", "capital loss", "wash sale rule", "tax efficiency", "carryforward"],
+      "xpWeight": 500,
+      "difficulty": 5,
+      "prerequisites": ["TAX_001", "INVEST_003"],
+      "questIds": ["Q_TT_003"],
+      "miniGame": "TAX",
+      "learningObjectives": [
+        "Calculate net capital gain after losses",
+        "Apply wash sale rule correctly",
+        "Identify optimal harvesting opportunities"
+      ],
+      "realWorldLink": "https://www.irs.gov/taxtopics/tc409"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "_meta": {
+    "description": "Adaptive learning difficulty matrix for the Zetheta Financial RPG engine",
+    "version": "1.0.0",
+    "algorithm": "Modified Elo + sliding window success rate with time-on-task penalty",
+    "researchBasis": [
+      "https://arxiv.org/abs/1905.06463 - Deep Knowledge Tracing",
+      "https://educationaldatamining.org/ - EDM Conference Proceedings",
+      "https://www.khanacademy.org/research - Khan Academy Mastery Learning"
+    ]
+  },
+  "tiers": {
+    "BEGINNER": {
+      "level": 1,
+      "label": "Beginner",
+      "description": "Conceptual questions with 4 choices, unlimited hints, no time pressure",
+      "hintLevel": "full",
+      "timePressure": false,
+      "penaltyMultiplier": 0,
+      "questPool": "basic_concepts",
+      "miniGameConfig": {
+        "budgeting": { "categories": 3, "scenarios": "simple", "timeLimitSecs": null },
+        "investing": { "assets": 3, "volatility": "low", "timeHorizonYears": 10 }
+      }
+    },
+    "INTERMEDIATE": {
+      "level": 2,
+      "label": "Intermediate",
+      "description": "Applied scenarios, partial hints, 90-second decision timer",
+      "hintLevel": "partial",
+      "timePressure": true,
+      "timeLimitSecs": 90,
+      "penaltyMultiplier": 0.1,
+      "questPool": "applied_scenarios",
+      "miniGameConfig": {
+        "budgeting": { "categories": 5, "scenarios": "moderate", "timeLimitSecs": 120 },
+        "investing": { "assets": 5, "volatility": "medium", "timeHorizonYears": 20 }
+      }
+    },
+    "ADVANCED": {
+      "level": 3,
+      "label": "Advanced",
+      "description": "Multi-step calculations, no hints, 60-second timer, wrong answer penalty",
+      "hintLevel": "none",
+      "timePressure": true,
+      "timeLimitSecs": 60,
+      "penaltyMultiplier": 0.2,
+      "questPool": "complex_scenarios",
+      "miniGameConfig": {
+        "budgeting": { "categories": 8, "scenarios": "complex", "timeLimitSecs": 90 },
+        "investing": { "assets": 8, "volatility": "high", "timeHorizonYears": 30, "includeCrashes": true }
+      }
+    },
+    "EXPERT": {
+      "level": 4,
+      "label": "Expert",
+      "description": "Real-world edge cases, multi-concept integration, 45-second timer",
+      "hintLevel": "none",
+      "timePressure": true,
+      "timeLimitSecs": 45,
+      "penaltyMultiplier": 0.3,
+      "questPool": "expert_integration",
+      "miniGameConfig": {
+        "budgeting": { "categories": 10, "scenarios": "edge_cases", "timeLimitSecs": 60, "includeLifeEvents": true },
+        "investing": { "assets": 12, "volatility": "extreme", "timeHorizonYears": 40, "includeCrashes": true, "includeInflation": true }
+      }
+    },
+    "MASTER": {
+      "level": 5,
+      "label": "Master",
+      "description": "Certification-level adaptive stress tests, dynamic scenario generation",
+      "hintLevel": "none",
+      "timePressure": true,
+      "timeLimitSecs": 30,
+      "penaltyMultiplier": 0.5,
+      "questPool": "master_adaptive",
+      "miniGameConfig": {
+        "budgeting": { "categories": 12, "scenarios": "adversarial", "timeLimitSecs": 45, "includeLifeEvents": true, "dynamicIncome": true },
+        "investing": { "assets": 15, "volatility": "extreme", "timeHorizonYears": 40, "includeCrashes": true, "includeInflation": true, "includeTaxes": true }
+      }
+    }
+  },
+  "transitionRules": {
+    "windowSize": 10,
+    "upgradeThresholds": {
+      "successRate": 0.85,
+      "minConsecutiveCorrect": 3,
+      "avgTimeRatio": 0.6,
+      "comment": "Upgrade if: last 10 answers ≥85% correct AND 3 consecutive correct AND using <60% of allotted time"
+    },
+    "downgradeThresholds": {
+      "successRate": 0.45,
+      "maxConsecutiveWrong": 3,
+      "avgTimeRatio": 1.1,
+      "comment": "Downgrade if: last 10 answers ≤45% correct OR 3 consecutive wrong OR consistently over time limit"
+    },
+    "lockoutPeriod": 5,
+    "comment": "Must answer 5 questions at new tier before another tier change is possible"
+  },
+  "hintConfig": {
+    "full": {
+      "showFormula": true,
+      "showWorkings": true,
+      "highlightCorrectRange": true,
+      "maxHints": 3
+    },
+    "partial": {
+      "showFormula": true,
+      "showWorkings": false,
+      "highlightCorrectRange": false,
+      "maxHints": 1
+    },
+    "none": {
+      "showFormula": false,
+      "showWorkings": false,
+      "highlightCorrectRange": false,
+      "maxHints": 0
+    }
+  },
+  "xpMultipliers": {
+    "BEGINNER": 1.0,
+    "INTERMEDIATE": 1.15,
+    "ADVANCED": 1.35,
+    "EXPERT": 1.60,
+    "MASTER": 2.00,
+    "speedBonus": {
+      "under50pctTime": 0.20,
+      "under30pctTime": 0.40,
+      "comment": "Bonus XP for answering faster than the time limit"
+    }
+  }
+}

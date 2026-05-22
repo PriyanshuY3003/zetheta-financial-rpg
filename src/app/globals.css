@@ -1,0 +1,238 @@
+/* src/app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── RPG Fonts (import via next/font/google in layout.tsx) ─────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── CSS Variables (Light + Dark) ──────────────────────────────────────────── */
+:root {
+  --color-bg-primary:    #0f172a;
+  --color-bg-secondary:  #1e293b;
+  --color-bg-card:       #1e293b;
+  --color-border:        #334155;
+  --color-text-primary:  #f1f5f9;
+  --color-text-muted:    #94a3b8;
+  --color-gold:          #f59e0b;
+  --color-gold-light:    #fcd34d;
+  --color-xp-blue:       #3b82f6;
+  --color-success:       #22c55e;
+  --color-danger:        #ef4444;
+  --color-warning:       #f59e0b;
+  --radius-card:         1rem;
+  --shadow-card:         0 4px 24px rgba(0,0,0,0.4);
+}
+
+/* ── Base Reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── RPG Display Font ───────────────────────────────────────────────────────── */
+.font-display { font-family: 'Cinzel', Georgia, serif; }
+
+h1, h2 { font-family: 'Cinzel', Georgia, serif; letter-spacing: 0.02em; }
+
+/* ── Scrollbar Styling ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-secondary); }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* ── RPG Card Component ─────────────────────────────────────────────────────── */
+@layer components {
+  .rpg-card {
+    @apply bg-slate-800 rounded-2xl border border-slate-700/50 shadow-xl;
+  }
+
+  .rpg-card-hover {
+    @apply rpg-card transition-all duration-200 hover:border-amber-400/30 hover:shadow-amber-400/5 hover:shadow-2xl;
+  }
+
+  .rpg-btn-primary {
+    @apply bg-amber-400 hover:bg-amber-300 active:bg-amber-500
+           text-slate-900 font-bold rounded-xl px-6 py-3
+           transition-all duration-150 active:scale-95
+           disabled:bg-slate-600 disabled:text-slate-400 disabled:cursor-not-allowed;
+  }
+
+  .rpg-btn-secondary {
+    @apply bg-slate-700 hover:bg-slate-600 active:bg-slate-800
+           text-slate-200 font-semibold rounded-xl px-6 py-3
+           border border-slate-600 hover:border-slate-500
+           transition-all duration-150 active:scale-95;
+  }
+
+  .rpg-btn-ghost {
+    @apply text-slate-400 hover:text-slate-200 hover:bg-slate-800
+           font-medium rounded-xl px-4 py-2
+           transition-all duration-150;
+  }
+
+  .rpg-input {
+    @apply w-full bg-slate-700/60 text-slate-100 placeholder-slate-500
+           border border-slate-600 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20
+           rounded-xl px-4 py-3 outline-none transition-all duration-150;
+  }
+
+  .rpg-badge-gold   { @apply bg-amber-400/20 text-amber-300 border border-amber-400/40 rounded-full text-xs px-2 py-0.5 font-semibold; }
+  .rpg-badge-silver { @apply bg-slate-400/20 text-slate-300 border border-slate-400/40 rounded-full text-xs px-2 py-0.5 font-semibold; }
+  .rpg-badge-bronze { @apply bg-orange-700/20 text-orange-400 border border-orange-700/40 rounded-full text-xs px-2 py-0.5 font-semibold; }
+
+  .rpg-stat-bar {
+    @apply h-2 bg-slate-700 rounded-full overflow-hidden;
+  }
+
+  .rpg-stat-fill {
+    @apply h-full bg-gradient-to-r from-amber-500 to-amber-300 rounded-full transition-all duration-700 ease-out;
+  }
+
+  .xp-bar {
+    @apply h-3 bg-slate-700 rounded-full overflow-hidden;
+  }
+
+  .xp-bar-fill {
+    @apply h-full bg-gradient-to-r from-blue-600 via-blue-400 to-blue-300 rounded-full transition-all duration-1000 ease-out;
+  }
+
+  /* World zone color themes */
+  .world-budget    { --world-color: #4CAF50; }
+  .world-savings   { --world-color: #2196F3; }
+  .world-investing { --world-color: #9C27B0; }
+  .world-credit    { --world-color: #FF9800; }
+  .world-tax       { --world-color: #F44336; }
+}
+
+/* ── Animations ─────────────────────────────────────────────────────────────── */
+
+/* XP float animation (triggered on XP gain) */
+@keyframes xp-float {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  60%  { opacity: 1; transform: translateY(-40px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(0.9); }
+}
+.animate-xp-float { animation: xp-float 1.2s ease-out forwards; }
+
+/* Level up pulse ring */
+@keyframes level-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(245,158,11,0.6); }
+  70%  { box-shadow: 0 0 0 20px rgba(245,158,11,0); }
+  100% { box-shadow: 0 0 0 0 rgba(245,158,11,0); }
+}
+.animate-level-up { animation: level-ring 0.8s ease-out 3; }
+
+/* Achievement badge pop */
+@keyframes badge-pop {
+  0%   { transform: scale(0) rotate(-15deg); opacity: 0; }
+  60%  { transform: scale(1.15) rotate(5deg); opacity: 1; }
+  80%  { transform: scale(0.95) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.animate-badge-pop { animation: badge-pop 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+
+/* Quest card shimmer (locked quests) */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%);
+  background-size: 200% auto;
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* Timer pulse when running low */
+@keyframes timer-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+.animate-timer-danger { animation: timer-pulse 0.6s ease-in-out infinite; }
+
+/* Typing effect for NPC dialogue */
+@keyframes type-cursor {
+  0%, 100% { border-right-color: var(--color-gold); }
+  50%       { border-right-color: transparent; }
+}
+.rpg-type-cursor {
+  border-right: 2px solid var(--color-gold);
+  animation: type-cursor 0.75s steps(1) infinite;
+}
+
+/* ── Recharts Custom Styles ──────────────────────────────────────────────────── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #334155 !important;
+  stroke-opacity: 0.6;
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: #1e293b !important;
+  border: 1px solid #334155 !important;
+  border-radius: 8px !important;
+}
+
+/* ── Range Input Styling ────────────────────────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: #334155;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  cursor: pointer;
+  border: 2px solid #0f172a;
+  transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+input[type="range"]:disabled::-webkit-slider-thumb {
+  background: #475569;
+  cursor: not-allowed;
+}
+
+/* ── Accessibility ───────────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Prose / Content ────────────────────────────────────────────────────────── */
+.quest-text {
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  color: #cbd5e1;
+}
+
+/* Loading skeleton */
+.skeleton {
+  @apply bg-slate-700 rounded animate-pulse;
+}
